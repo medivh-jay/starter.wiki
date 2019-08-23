@@ -35,14 +35,7 @@ import (
 var engine = gin.Default()
 
 func GetEngine() *gin.Engine {
-	engine.Use(middlewares.CORS)
-	// engine.Use(middlewares.VerifyAuth)
-	// sessions.Start(engine)
-	// engine.Use(middlewares.CsrfToken)
-
-	managers.Register(entities.Order{}, managers.Mysql)
-	managers.Start(engine)
-
+	managers.New().Register(entities.Order{}, managers.Mysql).Start(engine)
 	return engine
 }
 
@@ -79,7 +72,7 @@ engine.Use(middlewares.CORS)
 - 或许你的程序需要验证一个用户的有效性, 毕竟数据不能对所有用户开放
 在 engine.Use(middlewares.CORS) 的下一行加入以下代码吧
 ```go
-middlewares.AuthInfo = middlewares.Auth{TableName: "staffs", Entity: entities.Staff{}, ParseId: func(s string) interface{} {
+middlewares.AuthInfo = middlewares.Auth{Entity: entities.Staff{}, ParseId: func(s string) interface{} {
 		id, _ := primitive.ObjectIDFromHex(s)
 		return id
 	}}
@@ -112,7 +105,7 @@ func (Staff) TableName() string {
 ```
 接下来来解释一下 middlewares.AuthInfo 这个东西吧
 因为我假定这一切是可以自定义的, 也就是说, 你不一定会使用我上边的这个表
-middlewares.AuthInfo 需要的是一个 middlewares.Auth 数据, 你需要提供你的表名, 表结构和主键id转换的方法
+middlewares.AuthInfo 需要的是一个 middlewares.Auth 数据, 你需要提供你的表和主键id转换的方法
 表名就是mongo或者其他数据库的你的结构体的表名或集合名
 表结构就像上边的代码一样，比如 entities.Staff{}
 你可能不一定会使用 ObjectId 来作为主键, 但是 jwt 解析之后的token数据会把主键id转为string, 因为我需要使用主键id来查询用户信息
