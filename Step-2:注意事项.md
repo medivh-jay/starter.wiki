@@ -44,7 +44,7 @@ docker pull elasticsearch:7.3.1
 
 2. 启动 elasticsearch
 ```bash
-docker run -p9200:9200 --name=elasticsearch -d elasticsearch
+docker run -p9200:9200 --name=elasticsearch -e "discovery.type=single-node" -d elasticsearch
 ```
 
 * 如果docker报没有权限使用 sudo 
