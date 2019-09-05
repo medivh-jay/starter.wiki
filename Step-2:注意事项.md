@@ -48,4 +48,11 @@ docker run -p9200:9200 --name=elasticsearch -e "discovery.type=single-node" -d e
 ```
 
 * 如果docker报没有权限使用 sudo 
-* 我将会整理一分 docker-compose.yaml 文件以更好的开发和调试
+
+
+#### docker-compose 
+* 如果你本机安装了 docker-compose ， 这里提供了更快捷的方式
+```bash
+docker-compose up
+```
+静待启动, 现在的3个示例模块中的 services 模块编译时swag会解析api文档, 会花一些时间
