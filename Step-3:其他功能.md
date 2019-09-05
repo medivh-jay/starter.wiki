@@ -6,7 +6,7 @@
 ### 部分功能示例
 
 * 表单验证
-表单验证使用了 [validator.v9])(https://github.com/go-playground/validator), 你可以在 [这里](https://godoc.org/gopkg.in/go-playground/validator.v9) 得到他更多的tag说明
+表单验证使用了 [validator.v9](https://github.com/go-playground/validator), 你可以在 [这里](https://godoc.org/gopkg.in/go-playground/validator.v9) 得到他更多的tag说明
 ```go
 # 定义表单结构体
 type Params struct {
