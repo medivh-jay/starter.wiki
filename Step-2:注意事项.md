@@ -56,3 +56,69 @@ docker run -p9200:9200 --name=elasticsearch -e "discovery.type=single-node" -d e
 docker-compose up
 ```
 静待启动, 现在的3个示例模块中的 services 模块编译时swag会解析api文档, 会花一些时间
+
+
+#### 启动项目
+* 启动之后，本机安装 nginx 
+* 增加NGINX配置
+1. 在 nginx 的配置目录下新建 文件夹 projects
+2. 然后进入projects并创建vhost.conf
+3. 在vhost.conf 中输入以下内容
+```text
+server {
+        listen       80;
+        server_name  golang-project.com;
+        location /{
+             try_files  $uri  @go;
+        }
+
+        location @go{
+            proxy_set_header X-Forwarded-For $remote_addr;
+            proxy_set_header Host            $http_host;
+            proxy_pass  http://127.0.0.1:22222;
+        }
+}
+
+
+server {
+        listen       80;
+        server_name  admin.golang-project.com;
+
+        location /{
+             try_files  $uri  @go;
+        }
+
+        location @go{
+            proxy_set_header X-Forwarded-For $remote_addr;
+            proxy_set_header Host            $http_host;
+            proxy_pass  http://127.0.0.1:22224;
+        }
+}
+
+server {
+        listen       80;
+        server_name  manager.golang-project.com;
+        client_max_body_size 10M;
+
+        location /{
+             try_files  $uri  @go;
+        }
+
+        location @go{
+            proxy_set_header X-Forwarded-For $remote_addr;
+            proxy_set_header Host            $http_host;
+            proxy_pass  http://127.0.0.1:22223;
+        }
+}
+
+```
+4. 保存退出并重启 nginx
+5. 修改本机 hosts 文件
+6. 在 hosts 中加入以下内容
+```text
+127.0.0.1 admin.golang-project.com
+127.0.0.1 manager.golang-project.com
+```
+7. 保存退出
+8. 打开浏览器, 如果上述操作均已完成, 检查 docker-compose ps 都已处于启动状态, 浏览器访问 admin.golang-project.com
+9. 账号 root  密码 123456
