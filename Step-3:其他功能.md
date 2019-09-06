@@ -44,6 +44,22 @@ func SomeOperate(ctx *gin.Context) {
 }
 ```
 
+* 邮件发送
+全局调用一次该方法
+```go
+# 因为该方法需要读取配置, 建议在配置服务启动之后再调用, server 包提供了这个功能, 所以在你的应用下调用
+server.After = func(engine *gin.Engine) {
+    email.StartEmailSender()
+}
+
+# 发送一份普通邮件
+email.Send(email.NewSender("subject", "body", "address1@xxx.xxx", "address2@xxx.xxx"))
+
+# 发送一份HTML邮件
+email.Send(email.NewHtmlSender("subject", email.ParseHtml("HTML模板路径", gin.H{"name":"value"}), ""))
+# email.ParseHtml 使用 template 库, 第一个参数是模板路径, 第二个参数是模板需要填充的值
+```
+
 * payments包里主要提供了一个接口, 一般情况下实现 Payment 接口并注册进来即可， 微信支付宝操作无二
 * unique 包提供了一个 Id() 方法，改方法使用雪花算法生成id， 由 [sonyflake](https://github.com/sony/sonyflake) 提供
 * redis 包主要是根据配置建立redis连接, 使用redis直接获取本包下的 Client 变量即可
