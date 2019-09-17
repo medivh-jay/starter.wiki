@@ -12,11 +12,11 @@ kafka 使用的是 [confluent-kafka-go](https://github.com/confluentinc/confluen
 ```go
 // 消费者
 queue.NewConsumer().SetTopics("test").Do(func(consumer *kafka.Consumer, message *kafka.Message) {
-                // 该方法是需要自己定义的消费消息的方法, message.Value 是一个json的[]byte
-		var d map[string]interface{}
-		_ = jsoniter.Unmarshal(message.Value, &d)
-		fmt.Println(d)
-	})
+    // 该方法是需要自己定义的消费消息的方法, message.Value 是一个json的[]byte
+    var d map[string]interface{}
+    _ = jsoniter.Unmarshal(message.Value, &d)
+    fmt.Println(d)
+})
 
 // 生产者,直接发送消息给kafka，第二个参数 value 可以是任意类型也可以是 *kafka.Message
 // 当类型不是 *kafka.Message 时将被转为json，如本示例,否则直接发送 *kafka.Message
