@@ -18,7 +18,8 @@ queue.NewConsumer().SetTopics("test").Do(func(consumer *kafka.Consumer, message 
 		fmt.Println(d)
 	})
 
-// 生产者,直接发送消息给kafka
+// 生产者,直接发送消息给kafka，第二个参数 value 可以是任意类型也可以是 *kafka.Message
+// 当类型不是 *kafka.Message 时将被转为json，如本示例,否则直接发送 *kafka.Message
 queue.NewProducer().Send("test", map[string]int{"a": 1, "b": 2})
 ```
 
