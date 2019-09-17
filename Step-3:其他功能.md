@@ -5,6 +5,23 @@
 
 ### 部分功能示例
 
+* kafka支持(如果使用pkg/queue的话)
+kafka 使用的是 [confluent-kafka-go](https://github.com/confluentinc/confluent-kafka-go);
+所以需要本地环境安装libkafka模块,可从 [这里](https://github.com/edenhill/librdkafka) 获得更多安装说明
+使用方法
+```go
+// 消费者
+queue.NewConsumer().SetTopics("test").Do(func(consumer *kafka.Consumer, message *kafka.Message) {
+                // 该方法是需要自己定义的消费消息的方法, message.Value 是一个json的[]byte
+		var d map[string]interface{}
+		_ = jsoniter.Unmarshal(message.Value, &d)
+		fmt.Println(d)
+	})
+
+// 生产者,直接发送消息给kafka
+queue.NewProducer().Send("test", map[string]int{"a": 1, "b": 2})
+```
+
 * 表单验证
 表单验证使用了 [validator.v9](https://github.com/go-playground/validator), 你可以在 [这里](https://godoc.org/gopkg.in/go-playground/validator.v9) 得到他更多的tag说明
 ```go
